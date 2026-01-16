@@ -191,13 +191,18 @@ def render_prompt_by_option(
     
     # Fill in shared templates with backend-specific terms
     problem_statement = shared.get("problem_statement", "").format(backend_display=backend_display)
-    instruction = shared.get("instruction", "").format(backend_display=backend_display)
+    backend_instruction = backend_data.get("backend_instruction", "")
+    instruction = shared.get("instruction", "").format(
+        backend_display=backend_display,
+        backend_instruction=backend_instruction,
+    )
     
     # Add backend-specific content to context
     context = {
         **context,
         "backend": backend.upper() if backend in ["cuda", "cute"] else backend.capitalize(),
         "backend_display": backend_display,
+        "backend_instruction": backend_instruction,
         "problem_statement": problem_statement,
         "instruction": instruction,
     }
